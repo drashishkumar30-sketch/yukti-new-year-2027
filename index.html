@@ -1,1 +1,507 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Yukti ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#10070d;
+ color:#ffe7ed;
+ font-family:Georgia,serif;
+ text-align:center;
+}
+
+.page{
+ min-height:100vh;
+ padding:65px 22px;
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ animation:fade 1s ease;
+}
+
+.page.active{display:flex}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+ font-size:clamp(36px,9vw,55px);
+ color:#ffb2c7;
+ font-weight:normal;
+}
+
+h2{color:#f9a9c0;font-weight:normal}
+
+p{
+ max-width:450px;
+ font-size:19px;
+ line-height:1.8;
+ color:#f3d6df;
+}
+
+.small{
+ letter-spacing:4px;
+ font-size:12px;
+ color:#d78ba4;
+ text-transform:uppercase;
+}
+
+button{
+ padding:14px 25px;
+ margin-top:25px;
+ border:1px solid #e68ba8;
+ border-radius:35px;
+ background:#8d2349;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+}
+
+button:active{transform:scale(.96)}
+
+.heart{
+ font-size:40px;
+ color:#ff729b;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.2)}
+}
+
+.glow{
+ color:#ff9fbb;
+ text-shadow:0 0 20px #e64c80;
+}
+
+.photo{
+ width:190px;
+ height:230px;
+ border-radius:100px 100px 15px 15px;
+ border:2px solid #d77b9b;
+ object-fit:cover;
+ margin:20px;
+}
+
+.photo-placeholder{
+ width:190px;
+ height:230px;
+ border:2px solid #d77b9b;
+ border-radius:100px 100px 15px 15px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:55px;
+ color:#ffb2c7;
+ margin:20px;
+ background:#351323;
+}
+
+.promise{
+ max-width:400px;
+ width:100%;
+ padding:13px;
+ border-bottom:1px solid #673047;
+ font-size:18px;
+}
+
+.countdown{
+ display:flex;
+ gap:9px;
+ margin:20px 0;
+}
+
+.time{
+ background:#301321;
+ padding:12px;
+ border:1px solid #88405d;
+ border-radius:10px;
+ min-width:65px;
+}
+
+.time strong{display:block;font-size:24px;color:#ffb2c7}
+.time span{font-size:10px;color:#dba0b3}
+
+.floating{
+ position:fixed;
+ bottom:-30px;
+ color:#ff7099;
+ animation:float 7s linear forwards;
+ pointer-events:none;
+}
+
+@keyframes float{
+ to{transform:translateY(-110vh);opacity:0}
+}
+
+.disclaimer{
+ padding:22px;
+ border:1px solid #ad5575;
+ border-radius:15px;
+ background:#27101c;
+ max-width:430px;
+}
+
+footer{color:#bc7c94;font-size:13px;margin-top:30px}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+ <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="toggleMusic()" id="musicBtn"
+style="position:fixed;top:12px;right:12px;z-index:5;margin:0">
+♫ Play music
+</button>
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="p1">
+
+<div class="small">A little surprise for someone special</div>
+
+<div class="heart">♥</div>
+
+<h1>Hey, Yukti...</h1>
+
+<div class="photo-placeholder">Y ♥</div>
+
+<p>
+Before the year ends, I wanted to remind you
+of something.
+</p>
+
+<h2>You made this year a little more beautiful.</h2>
+
+<button onclick="next(2)">Open your surprise ❤️</button>
+
+<div class="small">31 December 2026</div>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="p2">
+
+<div class="small">Chapter 01 · Our story</div>
+
+<h1>Where it all began...</h1>
+
+<p>
+Another year is coming to an end.
+And somewhere along the way,
+you became one of the most beautiful
+parts of my everyday life.
+</p>
+
+<p>
+From our random conversations
+to our silly arguments,
+from those little smiles
+to the moments I wished would never end...
+</p>
+
+<h2>I'm glad it was you.</h2>
+
+<button onclick="next(3)">Turn the page →</button>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="p3">
+
+<div class="small">Chapter 02 · My promises</div>
+
+<h1>My promises for 2027</h1>
+
+<div class="promise">♥ To choose you every single day.</div>
+<div class="promise">♥ To listen to your endless stories.</div>
+<div class="promise">♥ To make you laugh on difficult days.</div>
+<div class="promise">♥ To hold your hand through uncertainties.</div>
+<div class="promise">♥ To never run out of forehead kisses.</div>
+<div class="promise">♥ To keep finding new reasons to love you.</div>
+
+<p>And one promise I intend to keep forever...</p>
+
+<h2 class="glow">I'll keep making you feel loved.</h2>
+
+<button onclick="next(4)">Something more personal...</button>
+
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="p4">
+
+<div class="small">Chapter 03 · The little things</div>
+
+<h1>Things I adore about us.</h1>
+
+<p>
+The hugs that last a little longer.
+</p>
+
+<p>
+The kisses that make goodbye difficult.
+</p>
+
+<p>
+The conversations that somehow stretch into the night.
+</p>
+
+<p>
+And that feeling of being exactly where I want to be
+when you're beside me.
+</p>
+
+<div class="heart">♥</div>
+
+<h2>More of this, please.</h2>
+
+<button onclick="next(5)">Now let's get interesting 🌚</button>
+
+</section>
+
+
+<!-- PAGE 5 -->
+
+<section class="page" id="p5">
+
+<div class="small">Chapter 04 · A confession</div>
+
+<h1>Can I be a little selfish?</h1>
+
+<p>
+I want more dates.
+More kisses.
+More cuddles.
+More stolen glances.
+More of those moments when you forget
+what you were saying because I'm looking at you.
+</p>
+
+<p>
+And honestly, I wouldn't mind
+a few more nights where sleeping early
+is simply not part of the plan.
+</p>
+
+<h2 class="glow">You get the idea, don't you? 👀</h2>
+
+<button onclick="next(6)">Wait for the plot twist...</button>
+
+</section>
+
+
+<!-- PAGE 6 -->
+
+<section class="page" id="p6">
+
+<div class="small">Chapter 05 · A warning</div>
+
+<h1>My resolutions have changed.</h1>
+
+<p>
+I initially planned to enter 2027
+with a very disciplined mindset.
+</p>
+
+<p>
+Gym. Career. Better habits. Productivity.
+</p>
+
+<p>
+Then I remembered I have a girlfriend
+who looks ridiculously beautiful,
+kisses dangerously well,
+and can make me forget
+what I was doing in the first place.
+</p>
+
+<h2 class="glow">My productivity is officially doomed. 🌚</h2>
+
+<button onclick="next(7)">Proceed at your own risk 🌶️</button>
+
+</section>
+
+
+<!-- PAGE 7 -->
+
+<section class="page" id="p7">
+
+<div class="small">A little disclaimer</div>
+
+<h1>Before you continue...</h1>
+
+<div class="disclaimer">
+
+<h2>⚠️ Warning</h2>
+
+<p>
+This website contains:
+</p>
+
+<p>
+Excessive affection.<br>
+Unnecessary flirting.<br>
+Dangerously good kisses.<br>
+Questionable boyfriend intentions.<br>
+And absolutely no intention of sleeping early.
+</p>
+
+<h2>Viewer discretion advised. 🌚</h2>
+
+</div>
+
+<button onclick="next(8)">I accept the consequences 👀</button>
+
+</section>
+
+
+<!-- PAGE 8 -->
+
+<section class="page" id="p8"
+style="background:radial-gradient(ellipse,#48152c,#10070d 75%)">
+
+<div class="small">The final chapter · 2027</div>
+
+<div class="heart">♥</div>
+
+<h1 class="glow">Happy New Year, my girl.</h1>
+
+<p>
+Here's to another year of loving you,
+annoying you, flirting with you
+and making memories.
+</p>
+
+<h2>But tonight...</h2>
+
+<p>
+I want the lights a little dimmer,
+the distance between us a little smaller,
+the kisses a little longer
+and the night a little less predictable.
+</p>
+
+<h1 class="glow">
+Let's make midnight<br>
+a little unforgettable. 🌶️
+</h1>
+
+<p>
+Only if you want to, of course.
+Because I want every beautiful moment
+to be something we both choose.
+</p>
+
+<div class="heart">♥</div>
+
+<h2>Forever yours,<br>Ashish.</h2>
+
+<footer>2027 · My favourite girl, always.</footer>
+
+</section>
+
+
+<script>
+
+function next(n){
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
+ document.getElementById('p'+n).classList.add('active');
+
+ window.scrollTo({top:0,behavior:'smooth'});
+
+}
+
+const audio=document.getElementById('music');
+const musicBtn=document.getElementById('musicBtn');
+
+function toggleMusic(){
+
+ if(audio.paused){
+
+  audio.play().then(()=>{
+   musicBtn.innerText="♫ Pause music";
+  }).catch(()=>{
+   musicBtn.innerText="Tap to play again";
+  });
+
+ }else{
+
+  audio.pause();
+  musicBtn.innerText="♫ Play music";
+
+ }
+
+}
+
+// Floating hearts
+
+setInterval(()=>{
+
+ const h=document.createElement('div');
+
+ h.className='floating';
+ h.innerHTML='♥';
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(12+Math.random()*20)+'px';
+
+ document.body.appendChild(h);
+
+ setTimeout(()=>h.remove(),7500);
+
+},900);
+
+// Countdown to Indian midnight
+
+function countdown(){
+
+ const target=new Date(2027,0,1,0,0,0).getTime();
+ const remaining=target-Date.now();
+
+ if(remaining<=0)return;
+
+ const d=Math.floor(remaining/86400000);
+ const h=Math.floor(remaining%86400000/3600000);
+ const m=Math.floor(remaining%3600000/60000);
+ const s=Math.floor(remaining%60000/1000);
+
+ const el=document.getElementById('timer');
+
+ if(el){
+  el.innerHTML=
+  d+' days · '+h+' hours · '+m+' mins · '+s+' secs';
+ }
+
+}
+
+setInterval(countdown,1000);
+countdown();
+
+</script>
+
+</body>
+</html>
+
