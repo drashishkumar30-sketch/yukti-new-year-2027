@@ -4,1021 +4,515 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8dce8">
-<title>A Little New Year Surprise ❤️</title>
+<title>A Little New Year Magic ❤️</title>
 
 <style>
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
-  padding: 30px 16px;
-  background: linear-gradient(145deg,#fce6ef,#f4cbdc,#f9e4ed);
-  color: #28151e;
-  font-family: Arial, sans-serif;
+  padding: 22px 14px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  overflow-x: hidden;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffe8f1, #f6cfdf);
+  font-family: Georgia, serif;
+  color: #553d48;
 }
 
-.wrapper {
+.page {
+  display: none;
   width: 100%;
-  max-width: 760px;
+  max-width: 560px;
+  min-height: 520px;
+  background: #fff;
+  border-radius: 25px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(126, 65, 91, .12);
+  animation: appear .5s ease;
 }
 
-.card {
-  background: rgba(255,253,253,.97);
-  border-radius: 55px;
-  padding: 48px 35px;
-  min-height: 650px;
-  box-shadow: 0 20px 60px rgba(120,60,85,.10);
-  text-align: center;
+.page.active {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  animation: appear .5s ease;
 }
 
 @keyframes appear {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.eyebrow {
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 4px;
-  color: #79666e;
-  margin-bottom: 35px;
-  line-height: 1.8;
+h1, h2 {
+  font-weight: normal;
+  color: #a94f76;
+  line-height: 1.35;
 }
 
-.emoji {
-  font-size: 115px;
-  margin-bottom: 55px;
-  filter: drop-shadow(0 8px 10px #eac9d8);
-}
-
-h1 {
-  font-family: Georgia,serif;
-  font-size: clamp(36px,7vw,64px);
-  line-height: 1.08;
-  margin-bottom: 35px;
-  color: #28151e;
-}
-
-h2 {
-  font-family: Georgia,serif;
-  font-size: clamp(29px,5vw,43px);
-  line-height: 1.15;
-  margin-bottom: 25px;
-}
+h1 { font-size: 30px; }
+h2 { font-size: 25px; }
 
 p {
-  font-size: clamp(17px,3vw,24px);
+  font-size: 16px;
   line-height: 1.8;
-  color: #725760;
-  margin-bottom: 25px;
-}
-
-.small {
-  font-size: 15px;
-  color: #967d87;
-}
-
-.buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin: 35px 0;
-  width: 100%;
 }
 
 button {
   border: none;
-  border-radius: 60px;
-  padding: 20px 43px;
-  font-size: 22px;
+  border-radius: 30px;
+  padding: 13px 25px;
+  margin: 8px;
+  font-size: 15px;
   cursor: pointer;
+  font-family: Arial, sans-serif;
   transition: .2s;
-  font-weight: 600;
 }
 
 button:active {
-  transform: scale(.96);
+  transform: scale(.97);
 }
 
 .primary {
-  background: #ff347b;
+  background: #d8759c;
   color: white;
-  box-shadow: 0 12px 25px rgba(255,52,123,.16);
 }
 
 .secondary {
-  background: #e9e9ed;
-  color: #514e56;
+  background: #eee8eb;
+  color: #694e5b;
 }
 
-.primary:hover {
-  background: #ed286c;
+button:hover {
+  opacity: .88;
 }
 
-.secondary:hover {
-  background: #dedee5;
+.teddy {
+  font-size: 75px;
+  margin-bottom: 10px;
 }
 
-.photo {
-  width: 100%;
-  max-height: 470px;
-  object-fit: cover;
-  border-radius: 28px;
-  margin: 20px 0;
-  box-shadow: 0 10px 25px rgba(60,20,40,.10);
-}
-
-.photo-caption {
-  font-family: Georgia,serif;
-  font-style: italic;
-  font-size: 20px;
-  color: #785765;
-}
-
-.progress {
-  font-size: 13px;
-  letter-spacing: 2px;
-  color: #a18490;
-  margin-bottom: 20px;
-}
-
-.options {
-  width: 100%;
+.gallery {
   display: grid;
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.option {
-  text-align: left;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
   width: 100%;
-  padding: 17px 20px;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: #5f4652;
-  background: #fff0f5;
-  border: 1px solid #f3dce6;
-  border-radius: 20px;
+  margin: 15px 0;
 }
 
-.option:hover {
-  background: #ffe1eb;
+.gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
 }
 
-.option.selected {
-  background: #ff347b;
-  color: white;
-  border-color: #ff347b;
-}
-
-.feedback {
-  min-height: 45px;
-  font-size: 16px;
-  color: #9c526e;
+.hero-image {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  border-radius: 16px;
   margin: 12px 0;
 }
 
+.progress {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #a47b8d;
+  margin-bottom: 12px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.options button {
+  width: 100%;
+  margin: 5px 0;
+  background: #f9e8ef;
+  color: #75445b;
+  border: 1px solid #f1d1df;
+}
+
+.options button:hover {
+  background: #f2cddd;
+}
+
 .envelope {
-  font-size: 120px;
+  font-size: 100px;
   cursor: pointer;
-  animation: float 2s infinite ease-in-out;
-  margin: 30px;
+  margin: 15px;
 }
 
-@keyframes float {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-12px)}
+.letter {
+  background: #fff7fa;
+  border: 1px solid #f3d5e1;
+  border-radius: 15px;
+  padding: 18px;
+  line-height: 1.8;
+  margin-top: 15px;
 }
 
-.fireworks {
-  font-size: 60px;
-  margin: 25px;
-  animation: sparkle 2s infinite;
-}
-
-@keyframes sparkle {
-  0%,100% {transform:scale(1)}
-  50% {transform:scale(1.15)}
-}
-
-.hidden {
-  display:none !important;
-}
-
-.footer {
-  margin-top: 30px;
-  color: #a28a94;
+.small {
   font-size: 13px;
+  color: #987b89;
 }
 
-@media(max-width:520px) {
-  body {padding:15px 10px}
-  .card {
-    min-height: 620px;
-    padding: 35px 22px;
-    border-radius: 38px;
+.heart {
+  color: #d8759c;
+  font-size: 24px;
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding: 25px 16px;
+    min-height: 500px;
   }
-  .emoji {font-size:95px;margin-bottom:40px}
-  button {padding:18px 32px;font-size:19px}
-  .photo {max-height:390px}
+  h1 { font-size: 26px; }
+  .gallery img { height: 145px; }
 }
 </style>
 </head>
 
 <body>
-<div class="wrapper">
-<main class="card" id="card"></main>
-</div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+  <div class="teddy">🧸</div>
+  <h1>Hey, you...</h1>
+  <p>I have a tiny question before we step into another year together.</p>
+  <h2>Can I make your New Year a little better?</h2>
+  <button class="primary" onclick="next(2)">Maybe 👀</button>
+  <button class="secondary" onclick="next(2)">Try me 🌷</button>
+  <p class="small">P.S. There's no wrong answer.</p>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+  <h1>Another year, another chapter...</h1>
+  <p>
+    If someone had told me that a simple meeting would turn into
+    so many memories, smiles, conversations and feelings,
+    I probably wouldn't have believed them.
+  </p>
+  <p>
+    But here we are. Another year, and somehow I still find
+    new reasons to be fond of you.
+  </p>
+  <p class="heart">♡</p>
+  <button class="primary" onclick="next(3)">Take me back ✨</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+  <h1>A little walk down memory lane</h1>
+  <p>Eight little frames. Countless feelings.</p>
+
+  <div class="gallery" id="coupleGallery"></div>
+
+  <p>Some moments deserve to be kept forever.</p>
+  <button class="primary" onclick="next(4)">One more thing ❤️</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+  <h1>My wishes for you ✨</h1>
+  <p>
+    May this year be gentle with you.
+    May you find reasons to smile on ordinary days.
+    May your efforts turn into achievements,
+    and may life surprise you in the loveliest ways.
+  </p>
+  <p>
+    And whenever things get a little difficult,
+    I hope you remember that you have someone
+    cheering for you in your corner.
+  </p>
+  <div style="font-size:45px">🕯️ 🎆 ✨</div>
+  <button class="primary" onclick="next(5)">Now, let's have some fun 🌚</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+  <h1>Let's play a little game...</h1>
+  <p>
+    Thirty questions. Four choices each.
+    No pressure, no serious examinations.
+  </p>
+  <p>
+    Just a little flirting, a little teasing,
+    and perhaps a few revelations. 👀
+  </p>
+  <div style="font-size:45px">💗</div>
+  <button class="primary" onclick="startQuiz()">I'm ready 😏</button>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="p6">
+  <div class="progress" id="progress"></div>
+  <h2 id="question"></h2>
+  <div class="options" id="options"></div>
+  <p class="small">Choose honestly. I'm watching. 🌚</p>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" id="p7">
+  <h1>Well, well, well...</h1>
+  <div style="font-size:60px">😏💗</div>
+  <p>
+    I hope you enjoyed that little interrogation.
+    Your answers have been safely recorded in my imaginary diary.
+  </p>
+  <p>But I saved something a little more personal for you.</p>
+  <button class="primary" onclick="next(8)">What's next? 👀</button>
+</section>
+
+<!-- PAGE 8 -->
+<section class="page" id="p8">
+  <h1>A little envelope for you</h1>
+  <p>Some things are better opened with curiosity.</p>
+  <div class="envelope" onclick="next(9)">💌</div>
+  <p>Tap the envelope, cookie.</p>
+</section>
+
+<!-- PAGE 9 -->
+<section class="page" id="p9">
+  <h1>Something from me, to you ❤️</h1>
+  <p id="giftCaption">A little surprise...</p>
+  <img id="giftImage" class="hero-image" src="gift1.jpg" alt="A personal surprise">
+  <p class="small" id="giftCount">1 of 6</p>
+  <button class="primary" id="giftButton" onclick="nextGift()">Next surprise 🌷</button>
+</section>
+
+<!-- PAGE 10 -->
+<section class="page" id="p10">
+  <div style="font-size:55px">🥂❤️</div>
+  <h1>Happy New Year, my favourite person.</h1>
+  <p>
+    Here's to another year of silly conversations,
+    unexpected laughter, stolen glances,
+    long hugs and memories that we'll keep talking about.
+  </p>
+  <p>
+    I don't know exactly what the next year has planned for us,
+    but I do know that I'd love to make a few beautiful
+    memories with you along the way.
+  </p>
+  <p>
+    So here's my New Year's wish:
+    keep that smile, keep being wonderfully you,
+    and save a little space for me.
+  </p>
+  <h2>And tonight... I wouldn't mind being your favourite distraction. 🌚</h2>
+  <p class="heart">With love, always. ❤️</p>
+  <button class="secondary" onclick="restart()">Relive our little story ↺</button>
+</section>
 
 <script>
-
-// ==========================================
-// 1. PERSONALISE YOUR PHOTOGRAPHS HERE
-// ==========================================
-
-const photos = [
-  {
-    src:"images/photo1.jpg",
-    caption:"A year that began with you, and somehow became my favourite."
-  },
-  {
-    src:"images/photo2.jpg",
-    caption:"Somewhere between ordinary days, you became my favourite person."
-  },
-  {
-    src:"images/photo3.jpg",
-    caption:"The smiles, the little moments, the memories."
-  },
-  {
-    src:"images/photo4.jpg",
-    caption:"A little closer, a little more in love."
-  },
-  {
-    src:"images/photo5.jpg",
-    caption:"You, me, and a thousand moments I want to relive."
-  },
-  {
-    src:"images/photo6.jpg",
-    caption:"If I could frame a feeling, it would look like this."
-  },
-  {
-    src:"images/photo7.jpg",
-    caption:"My favourite view has always been you."
-  },
-  {
-    src:"images/photo8.jpg",
-    caption:"And somehow, you still give me butterflies."
-  }
+const couplePhotos = [
+  "photo1.JPG",
+  "photo2.JPG",
+  "photo3.jpg",
+  "photo4.PNG",
+  "photo5.jpg",
+  "photo6.JPG",
+  "photo7.JPG",
+  "photo8.PNG"
 ];
 
-// ==========================================
-// 2. THE 30 QUESTION GAME
-// ==========================================
+const gallery = document.getElementById("coupleGallery");
 
-const questions = [
+couplePhotos.forEach((photo, index) => {
+  const img = document.createElement("img");
+  img.src = photo;
+  img.alt = "Our memory " + (index + 1);
+  gallery.appendChild(img);
+});
 
-{
-q:"What do you think is my most irresistible quality?",
-a:[
-"My smile and those eyes",
-"The way I take care of you",
-"My confidence and attitude",
-"The way I make you feel wanted without even trying"
-]
-},
-
-{
-q:"When do you find me the most attractive?",
-a:[
-"When I'm dressed up",
-"When I'm being unexpectedly romantic",
-"When I take the lead",
-"When I give you that look and you know exactly what I'm thinking"
-]
-},
-
-{
-q:"What would you secretly love me to whisper in your ear?",
-a:[
-"You're beautiful",
-"Come a little closer",
-"Tonight, you're all mine",
-"Something so mischievous you'd blush even remembering it"
-]
-},
-
-{
-q:"Where would you choose for our most unforgettable romantic evening?",
-a:[
-"A candlelit suite",
-"A beautiful balcony under the stars",
-"A private getaway",
-"Somewhere completely unexpected, where the world feels like it disappears"
-]
-},
-
-{
-q:"What kind of kiss would make you forget everything else?",
-a:[
-"A forehead kiss",
-"A slow, lingering kiss",
-"A passionate kiss against the wall",
-"One that starts innocent and makes it impossible to pull away"
-]
-},
-
-{
-q:"What makes you feel the most desired?",
-a:[
-"Compliments",
-"Being held close",
-"Unexpected affection",
-"The way I look at you when nobody else is around"
-]
-},
-
-{
-q:"What would you choose if we had an entire night to ourselves?",
-a:[
-"Movies and cuddles",
-"A romantic dinner",
-"Dancing and kissing",
-"No plans, no distractions, just us discovering the night"
-]
-},
-
-{
-q:"Which side of me would you like to see more often?",
-a:[
-"The gentleman",
-"The hopeless romantic",
-"The confident, dominant side",
-"The mischievous side that knows precisely how to make you blush"
-]
-},
-
-{
-q:"How would you react if I unexpectedly pulled you closer?",
-a:[
-"Smile shyly",
-"Wrap my arms around you",
-"Kiss you immediately",
-"Forget what I was saying and let the moment take over"
-]
-},
-
-{
-q:"What is your favourite kind of physical affection?",
-a:[
-"Forehead kisses",
-"Long hugs",
-"Slow kisses",
-"Being held close with absolutely no intention of letting go"
-]
-},
-
-{
-q:"What would you find most exciting about a little roleplay?",
-a:[
-"A mysterious stranger",
-"A charming gentleman",
-"A confident and commanding partner",
-"A storyline where neither of us knows who will make the first move"
-]
-},
-
-{
-q:"How would you feel about a little playful power dynamic?",
-a:[
-"Curious",
-"Very intrigued",
-"I'd enjoy taking turns",
-"I'd love the anticipation, trust and playful tension of it"
-]
-},
-
-{
-q:"If I planned a surprise blindfolded evening, what would you expect?",
-a:[
-"Flowers and chocolates",
-"A candlelit dinner",
-"A romantic surprise",
-"A night full of little surprises and delicious anticipation"
-]
-},
-
-{
-q:"Which kind of teasing would get to you the most?",
-a:[
-"Playful compliments",
-"Whispering something mischievous",
-"Making eye contact and smiling",
-"Getting close enough to kiss, then making me wait"
-]
-},
-
-{
-q:"What would you like me to do when you say 'come closer'?",
-a:[
-"Hold your hand",
-"Put my arms around you",
-"Give you a slow kiss",
-"Pull you into an embrace that makes the rest of the room irrelevant"
-]
-},
-
-{
-q:"What is your biggest weakness when it comes to me?",
-a:[
-"My smile",
-"My voice",
-"My touch",
-"That combination of affection and mischief I seem to have mastered"
-]
-},
-
-{
-q:"Would you enjoy a little playful restraint in a romantic setting?",
-a:[
-"Not really my thing",
-"Maybe, with clear boundaries",
-"Yes, if we both feel comfortable",
-"Definitely curious, provided trust, consent and a safeword come first"
-]
-},
-
-{
-q:"Who do you think would be more mischievous behind closed doors?",
-a:[
-"You, obviously",
-"Me, without a doubt",
-"We would take turns",
-"We'd both pretend to be innocent and fail spectacularly"
-]
-},
-
-{
-q:"What would make a romantic getaway unforgettable?",
-a:[
-"A beautiful room",
-"A private pool",
-"Late-night conversations",
-"An entire evening where neither of us wants the night to end"
-]
-},
-
-{
-q:"What do you secretly love most about being close to me?",
-a:[
-"The comfort",
-"The warmth",
-"The chemistry",
-"That little feeling that the whole world can wait"
-]
-},
-
-{
-q:"How would you react if I told you I had planned an entire evening just for you?",
-a:[
-"Get excited",
-"Ask a million questions",
-"Get dressed up immediately",
-"Wonder what trouble my favourite person is planning this time"
-]
-},
-
-{
-q:"Which kind of kiss would you choose after a long day?",
-a:[
-"A sweet forehead kiss",
-"A gentle cheek kiss",
-"A long embrace followed by a kiss",
-"A slow kiss that makes me forget how exhausting the day was"
-]
-},
-
-{
-q:"What would you like to explore together?",
-a:[
-"More romantic dates",
-"New adventures",
-"More playful surprises",
-"Discovering sides of each other we haven't met yet"
-]
-},
-
-{
-q:"What would you do if I challenged you to a staring contest from very close?",
-a:[
-"Try not to laugh",
-"Look into your eyes",
-"Get distracted",
-"Break the rules and kiss you before the countdown ends"
-]
-},
-
-{
-q:"Which outfit of mine do you find most attractive?",
-a:[
-"Formal shirt and trousers",
-"Casual black outfit",
-"Traditional attire",
-"Anything that comes with that confident little smile"
-]
-},
-
-{
-q:"What would you like me to say when we're alone?",
-a:[
-"I missed you",
-"You're gorgeous",
-"Come here, beautiful",
-"Something meant only for your ears, not the rest of the world"
-]
-},
-
-{
-q:"How would you describe our chemistry?",
-a:[
-"Sweet",
-"Romantic",
-"Electric",
-"A little dangerous to our ability to behave normally"
-]
-},
-
-{
-q:"If we could make one fantasy come true this year, what would it be?",
-a:[
-"A beautiful holiday",
-"A romantic surprise",
-"An adventurous date",
-"A night where we forget the clock exists and simply enjoy each other"
-]
-},
-
-{
-q:"What should never be missing from our intimate moments?",
-a:[
-"Affection",
-"Communication",
-"Trust and chemistry",
-"All of it, with a little mischief and plenty of laughter"
-]
-},
-
-{
-q:"And finally, what do you want more of in 2027?",
-a:[
-"More dates",
-"More kisses",
-"More unforgettable adventures",
-"More of us, in every possible way"
-]
+function next(page) {
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+  document.getElementById("p" + page).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/* QUIZ QUESTIONS */
+
+const questions = [
+  ["What was your first impression of me?",
+   ["Quite interesting", "A little weird", "Unexpectedly charming", "Let's not discuss that 🌚"]],
+
+  ["What do you find most attractive about me?",
+   ["My smile", "My personality", "My eyes", "The entire package"]],
+
+  ["If we had an entire day together, what would you choose?",
+   ["A cosy date", "A spontaneous adventure", "Food and endless conversations", "A day with no plans"]],
+
+  ["Who is more likely to start teasing the other?",
+   ["You", "Me", "Both equally", "It's a competition"]],
+
+  ["What would you steal from me?",
+   ["My hoodie", "My attention", "A few kisses", "Everything, apparently"]],
+
+  ["What's your favourite kind of hug?",
+   ["A long tight one", "A surprise hug", "A hug from behind", "All of them"]],
+
+  ["What is our most underrated quality?",
+   ["Our humour", "Our chemistry", "Our conversations", "How we understand each other"]],
+
+  ["What would you choose for a midnight date?",
+   ["A drive", "Dessert", "A quiet rooftop", "Just us, anywhere"]],
+
+  ["Who gets more dramatic?",
+   ["You", "Me", "Both", "Depends on the situation"]],
+
+  ["What makes a moment romantic?",
+   ["The right person", "The right place", "The little details", "All of the above"]],
+
+  ["If I suddenly held your hand, you'd...",
+   ["Hold it tighter", "Pretend nothing happened", "Smile", "Tease me about it"]],
+
+  ["What kind of compliment works best on you?",
+   ["A thoughtful one", "A cheeky one", "A romantic one", "One that catches me off guard"]],
+
+  ["Choose our ideal evening.",
+   ["Dinner and a walk", "Movies and cuddles", "Dancing together", "A little bit of everything"]],
+
+  ["Who is more likely to miss the other first?",
+   ["You", "Me", "Both at once", "Neither will admit it"]],
+
+  ["What would you want more of this year?",
+   ["Quality time", "Little surprises", "New adventures", "All of these with you"]],
+
+  ["What's your favourite kind of flirting?",
+   ["Subtle eye contact", "Witty banter", "Sweet messages", "A little mischief"]],
+
+  ["If we could teleport somewhere right now...",
+   ["A beach", "A cosy cabin", "A beautiful city", "Somewhere nobody disturbs us"]],
+
+  ["What is more dangerous?",
+   ["My smile", "Your smile", "Our eye contact", "Our combined mischief"]],
+
+  ["How would you describe our chemistry?",
+   ["Effortless", "Unexpected", "A little chaotic", "Unfairly good"]],
+
+  ["What would you choose as a spontaneous surprise?",
+   ["Flowers", "A handwritten letter", "A surprise date", "A surprise visit"]],
+
+  ["What makes you feel most loved?",
+   ["Being listened to", "Little thoughtful gestures", "Affection", "Consistency"]],
+
+  ["Which one sounds most like us?",
+   ["Cute and chaotic", "Romantic and silly", "Partners in crime", "All three"]],
+
+  ["What would you do if I pulled you closer?",
+   ["Smile", "Raise an eyebrow", "Lean in", "Make me work for it"]],
+
+  ["Pick a perfect New Year's kiss setting.",
+   ["Under fairy lights", "At midnight outdoors", "Somewhere private", "Wherever you are"]],
+
+  ["What should we do more often?",
+   ["Take pictures", "Go on dates", "Have long conversations", "Make spontaneous plans"]],
+
+  ["Who is more likely to get caught staring?",
+   ["You", "Me", "Both", "Nobody. We're professionals."]],
+
+  ["What's the best kind of surprise?",
+   ["Something thoughtful", "Something romantic", "Something playful", "Something completely unexpected"]],
+
+  ["What would you save from a day together?",
+   ["The laughter", "The hugs", "The conversations", "Every little moment"]],
+
+  ["One word for what you want this year to feel like?",
+   ["Peaceful", "Exciting", "Romantic", "Unforgettable"]],
+
+  ["And finally... do you want another year of us?",
+   ["Absolutely", "Obviously", "You even have to ask?", "Come here first ❤️"]]
 ];
 
 let currentQuestion = 0;
-let answers = [];
-let selected = -1;
-
-const card = document.getElementById("card");
-
-// ==========================================
-// 3. PAGE NAVIGATION
-// ==========================================
-
-function show(html) {
-  card.innerHTML = html;
-  card.scrollTop = 0;
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-// ==========================================
-// 4. OPENING PAGE
-// ==========================================
-
-function welcome() {
-show(`
-<div class="eyebrow">A LITTLE NEW YEAR SURPRISE · 2027</div>
-
-<div class="emoji">🧸💗</div>
-
-<h1>Can I make your New Year better?</h1>
-
-<p>
-I have a tiny surprise for my favourite person.
-It starts sweet… and gets a little more interesting.
-</p>
-
-<div class="buttons">
-<button class="primary" onclick="begin()">Maybe</button>
-<button class="secondary" onclick="tease()">Try</button>
-</div>
-
-<p class="small" id="teaseText">
-The other option seems a bit shy. 🥺
-</p>
-`);
-}
-
-function tease() {
-  document.getElementById("teaseText").innerText =
-  "Oh, playing hard to get already? I see. Try again, pretty girl. 🤭";
-}
-
-function begin() {
-  intro();
-}
-
-// ==========================================
-// 5. OUR BEGINNING
-// ==========================================
-
-function intro() {
-show(`
-<div class="eyebrow">CHAPTER 01 · WHERE IT ALL BEGAN</div>
-
-<div class="emoji">🥂</div>
-
-<h1>Remember how we started?</h1>
-
-<p>
-Another year was waiting to unfold.
-Neither of us knew all the little memories
-we were about to create.
-</p>
-
-<p>
-But somewhere along the way, ordinary days
-started feeling extraordinary.
-</p>
-
-<p class="photo-caption">
-And I wouldn't change a thing about that.
-</p>
-
-<div class="buttons">
-<button class="primary" onclick="memory(0)">Let's rewind ❤️</button>
-</div>
-`);
-}
-
-// ==========================================
-// 6. PHOTO MEMORIES
-// ==========================================
-
-function memory(index) {
-
-if(index >= photos.length) {
-  messageOne();
-  return;
-}
-
-let p = photos[index];
-
-show(`
-<div class="eyebrow">CHAPTER 02 · OUR LITTLE WORLD</div>
-
-<h2>${p.caption}</h2>
-
-<img class="photo"
-src="${p.src}"
-alt="Our memory"
-onerror="this.style.display='none';">
-
-<p class="small">${index+1} / ${photos.length}</p>
-
-<div class="buttons">
-<button class="primary" onclick="memory(${index+1})">
-${index === photos.length-1 ? "Continue ❤️" : "Next memory"}
-</button>
-</div>
-`);
-}
-
-// ==========================================
-// 7. PERSONAL MESSAGES
-// ==========================================
-
-function messageOne() {
-show(`
-<div class="eyebrow">CHAPTER 03 · A LITTLE CONFESSION</div>
-
-<div class="emoji">💌</div>
-
-<h1>It's always been the little things.</h1>
-
-<p>
-The silly conversations.
-The random smiles.
-The unexpected hugs.
-The way you make even the most ordinary
-moments feel worth remembering.
-</p>
-
-<p>
-I don't just love the big occasions.
-I love the everyday version of us.
-</p>
-
-<div class="buttons">
-<button class="primary" onclick="fireworks()">One more thing ✨</button>
-</div>
-`);
-}
-
-// ==========================================
-// 8. CANDLELIGHT & FIREWORKS
-// ==========================================
-
-function fireworks() {
-show(`
-<div class="eyebrow">CHAPTER 04 · A WISH FOR US</div>
-
-<div class="fireworks">🕯️ 🎆 ✨ 🎇</div>
-
-<h1>Here's to another chapter.</h1>
-
-<p>
-May our days be brighter,
-our adventures longer,
-our hugs tighter,
-and our reasons to smile endless.
-</p>
-
-<p>
-And if the universe grants me one wish,
-I'd choose a thousand more ordinary days
-with you in them.
-</p>
-
-<div class="buttons">
-<button class="primary" onclick="messageTwo()">Make a wish ❤️</button>
-</div>
-`);
-}
-
-function messageTwo() {
-show(`
-<div class="eyebrow">CHAPTER 05 · JUST BETWEEN US</div>
-
-<div class="emoji">🌹</div>
-
-<h1>Now, let's get a little mischievous.</h1>
-
-<p>
-You've seen my romantic side.
-You've seen my gentleman side.
-But there's another side of me
-that I think deserves a little attention.
-</p>
-
-<p>
-Thirty questions.
-Four choices.
-And absolutely no pretending to be innocent.
-</p>
-
-<div class="buttons">
-<button class="primary" onclick="startQuiz()">Let's play 😏</button>
-</div>
-`);
-}
-
-// ==========================================
-// 9. QUESTION GAME
-// ==========================================
 
 function startQuiz() {
-currentQuestion = 0;
-answers = [];
-selected = -1;
-quiz();
+  currentQuestion = 0;
+  next(6);
+  showQuestion();
 }
 
-function quiz() {
+function showQuestion() {
+  const q = questions[currentQuestion];
 
-const q = questions[currentQuestion];
+  document.getElementById("progress").textContent =
+    "QUESTION " + (currentQuestion + 1) + " / " + questions.length;
 
-show(`
-<div class="eyebrow">THE LITTLE GAME · 2027</div>
+  document.getElementById("question").textContent = q[0];
 
-<div class="progress">
-QUESTION ${currentQuestion+1} OF 30
-</div>
+  const options = document.getElementById("options");
+  options.innerHTML = "";
 
-<h2>${q.q}</h2>
-
-<p class="small">Choose carefully, pretty girl. 👀</p>
-
-<div class="options">
-${q.a.map((a,i)=>`
-<button class="option ${selected===i?'selected':''}"
-onclick="choose(${i})">
-${String.fromCharCode(65+i)}. ${a}
-</button>
-`).join("")}
-</div>
-
-<div class="feedback" id="feedback">
-${selected>=0 ? "Interesting choice. I see you. 😏" : ""}
-</div>
-
-<div class="buttons">
-<button class="primary" onclick="nextQuestion()">
-${currentQuestion===29?"Reveal my verdict":"Next"}
-</button>
-</div>
-
-<p class="small">No wrong answers. Just interesting revelations. ❤️</p>
-`);
+  q[1].forEach(answer => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.onclick = () => {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        next(7);
+      }
+    };
+    options.appendChild(btn);
+  });
 }
 
-function choose(i) {
-selected=i;
-answers[currentQuestion]=i;
-quiz();
-}
+/* GIFT REVEAL */
 
-function nextQuestion() {
-if(selected===-1) {
-  document.getElementById("feedback").innerText =
-  "Don't be shy. Pick one! 🤭";
-  return;
-}
+const gifts = [
+  { image: "gift1.jpg", caption: "A little something to make you smile." },
+  { image: "gift2.jpg", caption: "Because you deserve thoughtful little surprises." },
+  { image: "gift3.jpg", caption: "A memory, a moment, a little piece of us." },
+  { image: "gift4.jpg", caption: "For the days when you need a reminder." },
+  { image: "gift5.jpg", caption: "A little more of me, just for you." },
+  { image: "gift6.JPG", caption: "And the last one... saved especially for you. ❤️" }
+];
 
-currentQuestion++;
-selected=-1;
+let giftIndex = 0;
 
-if(currentQuestion>=30) {
-  quizEnd();
-} else {
-  quiz();
-}
-}
+function nextGift() {
+  giftIndex++;
 
-function quizEnd() {
-show(`
-<div class="eyebrow">THE END OF THE INTERROGATION</div>
+  if (giftIndex >= gifts.length) {
+    next(10);
+    return;
+  }
 
-<div class="emoji">😈💗</div>
+  document.getElementById("giftImage").src = gifts[giftIndex].image;
+  document.getElementById("giftCaption").textContent = gifts[giftIndex].caption;
+  document.getElementById("giftCount").textContent =
+    (giftIndex + 1) + " of " + gifts.length;
 
-<h1>Well, well, well...</h1>
-
-<p>
-Thirty answers later, I think I've discovered
-a few things about you.
-</p>
-
-<p>
-But don't worry. Your secrets are safe with me.
-For now.
-</p>
-
-<div class="buttons">
-<button class="primary" onclick="envelope()">There's still a gift 💌</button>
-</div>
-`);
-}
-
-// ==========================================
-// 10. SECRET ENVELOPE
-// ==========================================
-
-function envelope() {
-show(`
-<div class="eyebrow">CHAPTER 06 · A LITTLE SECRET</div>
-
-<h1>Something is waiting for you.</h1>
-
-<p>
-You've answered my questions.
-Now it's my turn to surprise you.
-</p>
-
-<div class="envelope" onclick="gift()">💌</div>
-
-<p class="photo-caption">
-Tap the envelope, sweetheart.
-</p>
-
-<div class="buttons">
-<button class="primary" onclick="gift()">Open your gift ❤️</button>
-</div>
-`);
-}
-
-function gift() {
-show(`
-<div class="eyebrow">A GIFT FROM YOUR FAVOURITE PERSON</div>
-
-<div class="emoji">🎁</div>
-
-<h1>For your eyes only.</h1>
-
-<p>
-One last little surprise.
-Because some things are better
-when they're shared only with the person you love.
-</p>
-
-<img class="photo"
-src="images/gift-photo.jpg"
-alt="Your special surprise"
-onerror="this.style.display='none';">
-
-<p class="photo-caption">
-Yours to admire. Yours to remember. 😉
-</p>
-
-<div class="buttons">
-<button class="primary" onclick="finale()">One last message 💗</button>
-</div>
-`);
-}
-
-// ==========================================
-// 11. THE FINAL NEW YEAR MESSAGE
-// ==========================================
-
-function finale() {
-show(`
-<div class="eyebrow">THE FINAL CHAPTER · 2027</div>
-
-<div class="emoji">🥂❤️</div>
-
-<h1>Happy New Year, my girl.</h1>
-
-<p>
-Another year, another collection of memories,
-and another opportunity to fall for you
-in all the little ways.
-</p>
-
-<p>
-I want more late-night conversations,
-more spontaneous kisses,
-more stolen moments,
-more adventures,
-and more of that beautiful smile.
-</p>
-
-<p>
-And when the lights go out
-and the rest of the world goes quiet,
-I hope I'm still the one you want
-a little closer.
-</p>
-
-<p>
-Tonight, I don't need a countdown
-to know what I want at midnight.
-</p>
-
-<h2>It's you. Always you. ❤️</h2>
-
-<p class="photo-caption">
-Here's to a year of love, laughter,
-and a little trouble behind closed doors. 😏
-</p>
-
-<div class="buttons">
-<button class="primary" onclick="restart()">
-Relive our little story ❤️
-</button>
-</div>
-
-<p class="small">
-Made with love, mischief and a little too much affection.
-</p>
-`);
+  if (giftIndex === gifts.length - 1) {
+    document.getElementById("giftButton").textContent = "One last thing ❤️";
+  }
 }
 
 function restart() {
-  welcome();
+  giftIndex = 0;
+  currentQuestion = 0;
+  document.getElementById("giftImage").src = gifts[0].image;
+  document.getElementById("giftCaption").textContent = gifts[0].caption;
+  document.getElementById("giftCount").textContent = "1 of 6";
+  document.getElementById("giftButton").textContent = "Next surprise 🌷";
+  next(1);
 }
-
-// Start the website
-welcome();
-
 </script>
+
 </body>
 </html>
