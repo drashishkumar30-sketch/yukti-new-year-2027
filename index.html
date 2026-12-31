@@ -4,776 +4,1041 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Art of Temptation</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f8dce8">
+<title>For My Cookie — New Year 2027</title>
 
 <style>
 :root {
-  --wine: #210b16;
-  --red: #641b35;
-  --gold: #c5a477;
-  --cream: #eadbc7;
+  --pink:#ff3979;
+  --pale:#f9e1eb;
+  --wine:#3a071c;
+  --burgundy:#210511;
+  --gold:#d8b77a;
+  --cream:#fff7f0;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% 40%, #4b182b 0%, #210b16 55%, #10070d 100%);
-  color: var(--cream);
-  font-family: 'Montserrat', sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-  overflow-x: hidden;
+  margin:0;
+  font-family:Georgia,'Times New Roman',serif;
+  background:var(--pale);
+  color:#24131a;
 }
 
-body:before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .12;
-  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
-}
+button { font:inherit; cursor:pointer; }
 
 .screen {
-  width: 100%;
-  max-width: 570px;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-  animation: appear .8s ease;
+  min-height:100svh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:28px 18px;
 }
 
-.hidden { display: none !important; }
+.screen.active { display:flex; }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+.panel {
+  width:min(100%,620px);
+  min-height:min(760px,calc(100svh - 56px));
+  border-radius:34px;
+  background:rgba(255,255,255,.88);
+  padding:38px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  box-shadow:0 25px 80px #7c2d4a22;
 }
 
 .eyebrow {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: var(--gold);
-  margin-bottom: 25px;
-  text-transform: uppercase;
+  font:700 11px Arial,sans-serif;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  opacity:.65;
 }
 
-h1, h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
-}
+h1,h2,p { margin-top:0; }
 
 h1 {
-  font-size: clamp(48px, 11vw, 75px);
-  line-height: .95;
-  font-style: italic;
-  margin: 20px 0;
-  color: #e7cda9;
+  font-size:clamp(2.1rem,8vw,4rem);
+  line-height:1.06;
+  margin:18px 0;
 }
 
 h2 {
-  font-size: 35px;
-  line-height: 1.2;
-  margin: 24px 0;
+  font-size:clamp(1.8rem,6vw,2.8rem);
+  line-height:1.1;
 }
 
-.subtitle {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 21px;
-  font-style: italic;
-  color: #c6a99e;
-  line-height: 1.5;
+.lead {
+  font:16px/1.7 Arial,sans-serif;
+  max-width:440px;
+  color:#654d57;
 }
 
-.line {
-  width: 65px;
-  height: 1px;
-  background: var(--gold);
-  margin: 28px auto;
+.bear {
+  font-size:clamp(130px,38vw,220px);
+  line-height:1.1;
+  position:relative;
+  margin:10px 0 22px;
+  filter:drop-shadow(0 15px 12px #5b21301c);
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
+.heart {
+  position:absolute;
+  top:-4px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:.48em;
+  animation:pulse 1.5s infinite;
 }
 
-.primary {
-  margin-top: 30px;
-  padding: 17px 34px;
-  border: 1px solid var(--gold);
-  background: #651c35;
-  color: #f2dfc5;
-  letter-spacing: 3px;
-  font-size: 11px;
-  transition: .3s;
+@keyframes pulse {
+  50% { transform:translateX(-50%) scale(1.13); }
 }
 
-.primary:hover {
-  background: #8b2949;
-  box-shadow: 0 0 25px #9a355044;
+.actions {
+  display:flex;
+  gap:14px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:30px;
 }
 
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+.btn {
+  border:0;
+  border-radius:999px;
+  padding:18px 34px;
+  background:var(--pink);
+  color:white;
+  font:700 18px Arial,sans-serif;
+  box-shadow:0 12px 25px #f43b7730;
+  transition:.2s;
 }
 
-.progress {
-  height: 2px;
-  background: #583042;
-  margin-bottom: 35px;
+.btn.secondary {
+  background:#e9e9ed;
+  color:#4d4d55;
+  font-weight:500;
 }
 
-.progress-fill {
-  height: 100%;
-  width: 0;
-  background: var(--gold);
-  transition: width .4s ease;
+.btn:active { transform:scale(.97); }
+
+.tiny {
+  font:13px Arial,sans-serif;
+  color:#907b84;
+  margin-top:24px;
 }
 
-.question-number {
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: var(--gold);
+.dark {
+  background:radial-gradient(
+    circle at 50% 15%,
+    #65132f 0,
+    #2a0717 48%,
+    #10030a 100%
+  );
+  color:var(--cream);
+}
+
+.dark .panel {
+  background:linear-gradient(145deg,#3a0b20ee,#17050fee);
+  border:1px solid #d8b77a44;
+  box-shadow:0 25px 80px #0008;
+}
+
+.dark .lead { color:#dfc9cb; }
+
+.gold { color:var(--gold); }
+
+.nav {
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:24px;
+}
+
+.pill {
+  border:1px solid #d8b77a66;
+  background:transparent;
+  color:var(--gold);
+  border-radius:30px;
+  padding:11px 18px;
+  font:12px Arial,sans-serif;
+  letter-spacing:.08em;
+}
+
+.story-photo {
+  width:100%;
+  max-height:380px;
+  object-fit:cover;
+  border-radius:18px;
+  margin:20px 0;
+  border:1px solid #d8b77a55;
+}
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  width:100%;
+  margin:18px 0;
+}
+
+.photo-grid img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.quiz-count {
+  font:12px Arial,sans-serif;
+  letter-spacing:.18em;
+  color:var(--gold);
+  margin-bottom:18px;
 }
 
 .question {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(27px, 7vw, 39px);
-  line-height: 1.25;
-  margin: 25px 0 35px;
-  font-style: italic;
+  font-size:clamp(1.35rem,5vw,2rem);
+  line-height:1.3;
+  margin:0 0 24px;
 }
 
 .answers {
-  display: grid;
-  gap: 12px;
+  display:grid;
+  gap:10px;
+  width:100%;
+  max-width:480px;
 }
 
 .answer {
-  width: 100%;
-  padding: 17px 18px;
-  background: rgba(255,255,255,.035);
-  border: 1px solid #77505a;
-  color: #e9d8d0;
-  text-align: left;
-  font-size: 12px;
-  line-height: 1.6;
-  transition: .25s;
+  border:1px solid #d8b77a66;
+  border-radius:14px;
+  padding:15px 16px;
+  text-align:left;
+  background:#fff9f015;
+  color:var(--cream);
+  font:15px/1.4 Arial,sans-serif;
 }
 
-.answer:hover, .answer.selected {
-  background: #69223b;
-  border-color: var(--gold);
-  transform: translateX(4px);
+.answer:hover,
+.answer.selected {
+  background:#d8b77a22;
+  border-color:var(--gold);
 }
 
-.answer span {
-  color: var(--gold);
-  margin-right: 12px;
-  font-size: 11px;
-}
-
-.next {
-  width: 100%;
-  margin-top: 25px;
-  padding: 16px;
-  border: 1px solid var(--gold);
-  color: var(--cream);
-  background: transparent;
-  letter-spacing: 3px;
-  font-size: 10px;
-}
-
-.next:disabled {
-  opacity: .3;
-  cursor: not-allowed;
-}
-
-.note {
-  color: #b99b99;
-  font-size: 10px;
-  line-height: 1.8;
-  margin-top: 25px;
+.feedback {
+  min-height:28px;
+  color:var(--gold);
+  font:13px Arial,sans-serif;
+  margin-top:15px;
 }
 
 .envelope {
-  width: 220px;
-  height: 145px;
-  margin: 40px auto;
-  position: relative;
-  background: #751d39;
-  cursor: pointer;
-  box-shadow: 0 15px 45px #0008;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--gold);
-  transition: .4s;
+  width:190px;
+  height:130px;
+  margin:28px auto;
+  position:relative;
+  background:#7d1737;
+  border-radius:8px;
+  box-shadow:0 15px 35px #0005;
+  cursor:pointer;
 }
-
-.envelope:hover { transform: scale(1.05); }
 
 .envelope:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(140deg, #9b3451, #481126);
-  clip-path: polygon(0 0, 100% 0, 50% 65%);
-  z-index: 1;
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(145deg,transparent 49%,#a52a4e 50%)
+    left/50% 100% no-repeat,
+    linear-gradient(215deg,transparent 49%,#922044 50%)
+    right/50% 100% no-repeat;
 }
 
-.seal {
-  width: 48px;
-  height: 48px;
-  background: #c5a477;
-  color: #421323;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-  position: relative;
-  z-index: 2;
-  box-shadow: 0 2px 12px #0006;
+.envelope:after {
+  content:"♥";
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:var(--gold);
+  color:#4b1024;
+  border-radius:50%;
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  box-shadow:0 3px 10px #0003;
 }
 
-.gift-photo {
-  width: 100%;
-  max-width: 420px;
-  max-height: 65vh;
-  object-fit: contain;
-  border: 1px solid var(--gold);
-  box-shadow: 0 15px 50px #0008;
-  animation: appear 1s ease;
+.reveal { display:none; }
+
+.reveal.show {
+  display:block;
+  animation:fade .8s ease;
 }
 
-.footer {
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: #987c79;
-  margin-top: 35px;
+@keyframes fade {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:none; }
 }
 
+.letter {
+  font:16px/1.8 Arial,sans-serif;
+  text-align:left;
+  white-space:pre-line;
+  color:#f2e4df;
+  max-width:480px;
+}
+
+@media(max-width:420px) {
+  .panel {
+    padding:30px 18px;
+    border-radius:26px;
+  }
+
+  .photo-grid img { height:145px; }
+
+  .btn { padding:16px 27px; }
+}
 </style>
 </head>
 
 <body>
 
-<!-- INTRO -->
+<!-- CHAPTER 1: OPENING -->
 
-<section class="screen" id="intro">
+<section class="screen active" id="welcome">
 
-  <div class="eyebrow">An exclusive private edition · 001</div>
+<main class="panel">
 
-  <h1>The Art of<br>Temptation</h1>
+<div class="eyebrow">
+A little New Year surprise · 2027
+</div>
 
-  <div class="line"></div>
+<div class="bear" aria-label="cute bear">
+🐻
+<span class="heart">💗</span>
+</div>
 
-  <p class="subtitle">
-    Thirty questions.<br>
-    A little curiosity.<br>
-    A few secrets you might not have confessed.
-  </p>
+<h1>Can I make your New Year better?</h1>
 
-  <p class="note">
-    This evening, there are no ordinary answers.
-  </p>
+<p class="lead">
+I have a tiny surprise for my favourite person.
+It starts sweet… and gets a little more interesting.
+</p>
 
-  <button class="primary" onclick="startGame()">
-    ENTER THE GAME →
-  </button>
+<div class="actions">
 
-  <div class="footer">MADE WITH DESIRE & AFFECTION ♡</div>
+<button class="btn" id="maybeBtn">
+Maybe
+</button>
+
+<button class="btn secondary" id="tryBtn">
+Try
+</button>
+
+</div>
+
+<p class="tiny" id="tease">
+The other option seems a bit shy. 🌝
+</p>
+
+</main>
 </section>
 
 
-<!-- QUIZ -->
+<!-- CHAPTER 2: TRANSITION -->
 
-<section class="screen hidden" id="quiz">
+<section class="screen dark" id="intro">
 
-  <div class="eyebrow">The private collection</div>
+<main class="panel">
 
-  <div class="progress-info">
-    <span id="round">ROUND 01 / 30</span>
-    <span id="percent">3%</span>
-  </div>
+<div class="eyebrow gold">
+For your eyes only
+</div>
 
-  <div class="progress">
-    <div class="progress-fill" id="bar"></div>
-  </div>
+<h1 class="gold">Well, Cookie…</h1>
 
-  <div class="question-number" id="number">QUESTION 01</div>
+<p class="lead">
+You thought this was going to be an ordinary
+New Year surprise? Think again.
+</p>
 
-  <h2 class="question" id="question"></h2>
+<p class="lead">
+A little romance, a few memories, a playful
+challenge… and one secret waiting at the end.
+</p>
 
-  <div class="answers" id="answers"></div>
+<button class="btn" onclick="show('story')">
+Let the story begin
+</button>
 
-  <button class="next" id="next" disabled onclick="nextQuestion()">
-    CONFIRM MY ANSWER →
-  </button>
-
-  <div class="note">
-    Choose carefully. I might remember your answers. 🌚
-  </div>
-
+</main>
 </section>
 
 
-<!-- ENVELOPE -->
+<!-- CHAPTER 3: MEMORIES -->
 
-<section class="screen hidden" id="envelopeScreen">
+<section class="screen dark" id="story">
 
-  <div class="eyebrow">The final chapter</div>
+<main class="panel">
 
-  <h1>One last<br>little secret.</h1>
+<div class="eyebrow gold">
+Chapter I · The story
+</div>
 
-  <div class="line"></div>
+<h2 class="gold">A year of us.</h2>
 
-  <p class="subtitle">
-    You've answered all thirty questions.<br>
-    Now it's my turn to surprise you.
-  </p>
+<p class="lead">
+Some stories begin with a coincidence.
+Ours began with a meeting.
+Somehow, one year later, I still find
+new reasons to fall for you.
+</p>
 
-  <div class="envelope" onclick="openGift()">
-    <div class="seal">A ♡</div>
-  </div>
+<div class="photo-grid">
 
-  <p class="subtitle">Tap the seal to open your gift.</p>
+<img src="images/our-moment-1.jpg"
+alt="Our memory one"
+onerror="this.style.display='none'">
 
+<img src="images/our-moment-2.jpg"
+alt="Our memory two"
+onerror="this.style.display='none'">
+
+<img src="images/our-moment-3.jpg"
+alt="Our memory three"
+onerror="this.style.display='none'">
+
+<img src="images/our-moment-4.jpg"
+alt="Our memory four"
+onerror="this.style.display='none'">
+
+</div>
+
+<p class="lead">
+Every ordinary moment became a favourite
+because it had you in it.
+</p>
+
+<button class="btn" onclick="show('game')">
+Now, shall we play? 🌚
+</button>
+
+</main>
 </section>
 
 
-<!-- GIFT -->
+<!-- CHAPTER 4: QUIZ -->
 
-<section class="screen hidden" id="giftScreen">
+<section class="screen dark" id="game">
 
-  <div class="eyebrow">Strictly for your eyes only</div>
+<main class="panel">
 
-  <h1>Your private<br>little distraction.</h1>
+<div class="eyebrow gold">
+Chapter II · The temptation game
+</div>
 
-  <div class="line"></div>
+<div class="quiz-count" id="counter">
+QUESTION 01 / 30
+</div>
 
-  <!-- Replace gift.jpg with your photograph -->
+<h2 class="question" id="questionText"></h2>
 
-  <img src="gift.jpg" class="gift-photo"
-       alt="Your private surprise"
-       onerror="this.style.display='none';
-       document.getElementById('imageError').style.display='block';">
+<div class="answers" id="answers"></div>
 
-  <p id="imageError" class="note" style="display:none">
-    Add your photograph to the repository as gift.jpg
-  </p>
+<div class="feedback" id="feedback" aria-live="polite"></div>
 
-  <h2 style="font-style:italic">
-    "Since you've been using your imagination so much,
-    I thought I'd give it a little assistance."
-  </h2>
+<div class="nav">
 
-  <div class="line"></div>
+<button class="pill" id="prevBtn">
+← Back
+</button>
 
-  <p class="subtitle">
-    Yours to admire. Yours to tease.<br>
-    And definitely yours to miss. ♡
-  </p>
+<button class="pill" id="nextBtn" disabled>
+Next →
+</button>
 
-  <div class="footer">END OF PRIVATE EDITION · 001</div>
+</div>
 
+<p class="tiny">
+A playful game for two adults. Skip anything
+that doesn't feel right; the real answer is
+always honest communication.
+</p>
+
+</main>
+</section>
+
+
+<!-- CHAPTER 5: SECRET ENVELOPE -->
+
+<section class="screen dark" id="envelopeScreen">
+
+<main class="panel">
+
+<div class="eyebrow gold">
+Chapter III · A little secret
+</div>
+
+<h2 class="gold">One last thing, Cookie.</h2>
+
+<p class="lead">
+You've answered my questions.
+Now it's my turn to give you something.
+</p>
+
+<div class="envelope"
+id="envelope"
+role="button"
+tabindex="0"
+aria-label="Open the envelope">
+</div>
+
+<p class="tiny">
+Tap the seal to open your surprise.
+</p>
+
+<div class="reveal" id="gift">
+
+<h2 class="gold">
+A little something for you. ❤️
+</h2>
+
+<img class="story-photo"
+src="images/secret-gift.jpg"
+alt="Your surprise photograph"
+onerror="this.style.display='none'">
+
+<p class="lead">
+A picture, a memory, and a promise
+of more moments together.
+</p>
+
+<button class="btn" onclick="show('letterScreen')">
+Read your letter
+</button>
+
+</div>
+
+</main>
+</section>
+
+
+<!-- CHAPTER 6: NEW YEAR LETTER -->
+
+<section class="screen dark" id="letterScreen">
+
+<main class="panel">
+
+<div class="eyebrow gold">
+Chapter IV · 2027
+</div>
+
+<h2 class="gold">To my Cookie,</h2>
+
+<p class="letter">Another year, another thousand memories,
+and the same girl I would choose in every lifetime.
+
+Thank you for the laughter, the comfort,
+the chaos, the affection, and all the little
+things that make us us.
+
+I don't need every day to be perfect.
+I just want more days where we get to figure
+life out together, hold each other a little
+closer, and keep choosing one another.
+
+Here's to more adventures, more stolen kisses,
+more ridiculous jokes, and a love that keeps
+finding new ways to grow.
+
+Happy New Year, my Cookie. ❤️
+
+Always yours.</p>
+
+<div class="nav">
+
+<button class="pill" onclick="show('welcome')">
+Replay from the beginning ↻
+</button>
+
+</div>
+
+</main>
 </section>
 
 
 <script>
 
+// 30 INTERACTIVE QUESTIONS
+
 const questions = [
 
 {
-q:"How intense do you imagine I could get when I stop being so gentlemanly?",
+q:"What do you think I love most about you?",
 a:[
-"Gentle, but dangerously persuasive.",
-"Confident enough to take complete control of the mood.",
-"A little rough, with plenty of attention.",
-"Intense enough to leave me thinking about the evening for days."
-]},
+"Your smile",
+"The way you care",
+"Your mind and the way you think",
+"That dangerously irresistible combination of all three"
+]
+},
 
 {
-q:"What's the first thing you notice when you imagine me without my shirt?",
+q:"When do you find me the most attractive?",
 a:[
-"My shoulders and arms.",
-"My chest and physique.",
-"My entire appearance.",
-"Something I would rather whisper than type."
-]},
+"When I'm dressed up",
+"When I'm being quietly confident",
+"When I pull you close",
+"When I give you that look and you know exactly what I'm thinking"
+]
+},
 
 {
-q:"What do you love most about me when we're being intimate?",
+q:"What kind of kiss gets you every time?",
 a:[
-"The way I hold you close.",
-"My confidence and presence.",
-"The things I whisper in your ear.",
-"The way I make you forget everything else."
-]},
+"A soft forehead kiss",
+"A slow, lingering one",
+"A spontaneous kiss when you least expect it",
+"The kind that makes us forget what we were talking about"
+]
+},
 
 {
-q:"Where would you choose for our most unforgettable private evening?",
+q:"How do you imagine our next private evening?",
 a:[
-"A luxurious hotel suite.",
-"A private poolside setting.",
-"A secluded getaway.",
-"Somewhere completely unexpected."
-]},
+"Cuddles and a movie",
+"A long conversation that turns into kisses",
+"Dancing slowly with the lights low",
+"No plans, no phones, just us and a little mischief"
+]
+},
 
 {
-q:"Who would you prefer to take control of the situation?",
+q:"Which side of me brings out your mischievous side?",
 a:[
-"You, without hesitation.",
-"Me, with complete confidence.",
-"We take turns.",
-"Whoever manages to outsmart the other."
-]},
+"The gentleman",
+"The teasing one",
+"The confident one",
+"The one who whispers something only you get to hear"
+]
+},
 
 {
-q:"If I brought out a silk blindfold, what would you do?",
+q:"What would you choose for a date-night setting?",
 a:[
-"Put it on and enjoy the surprise.",
-"Make me explain the plan first.",
-"Blindfold me instead.",
-"Make me earn your trust before proceeding."
-]},
+"A cosy room with warm lights",
+"A rooftop under the stars",
+"A beautiful hotel suite",
+"Somewhere private where the rest of the world can wait"
+]
+},
 
 {
-q:"What kind of teasing would get under your skin the most?",
+q:"What kind of teasing do you secretly enjoy?",
 a:[
-"Prolonged eye contact.",
-"Whispering something mischievous.",
-"Deliberately making you wait.",
-"Knowing something is coming but not knowing when."
-]},
+"Playful compliments",
+"A cheeky whisper",
+"A lingering look from across the room",
+"Being made to wait for that kiss"
+]
+},
 
 {
-q:"Which consensual BDSM experience intrigues you most?",
+q:"What would make you blush the fastest?",
 a:[
-"Silk restraints and blindfolds.",
-"Dominant-submissive roleplay.",
-"Playful spanking and power dynamics.",
-"Switching roles and experimenting with control."
-]},
+"A sincere compliment",
+"A kiss on the neck",
+"A bold message from me",
+"A low voice saying exactly what I've been thinking"
+]
+},
 
 {
-q:"What's one fantasy about me you've never admitted?",
+q:"Which role-play mood sounds most fun to you?",
 a:[
-"Something about my appearance.",
-"Something about kissing me.",
-"Something about being alone with me.",
-"Something that would make you blush instantly."
-]},
+"Strangers meeting at a bar",
+"A charming date who won't stop flirting",
+"A confident lead and a willing partner",
+"A little mystery, with clear boundaries and a safe word"
+]
+},
 
 {
-q:"What would you want our next private evening to feel like?",
+q:"What do you find most irresistible about anticipation?",
 a:[
-"Romantic and affectionate.",
-"Playful and unpredictable.",
-"Confident, adventurous and intimate.",
-"An evening neither of us forgets."
-]},
+"The eye contact",
+"The almost-kiss",
+"The whispered promise",
+"Knowing we both want the same thing but taking our time"
+]
+},
 
 {
-q:"How do you imagine my dominant side?",
+q:"How do you feel about playful power dynamics?",
 a:[
-"Quiet confidence.",
-"Firm but affectionate.",
-"Playfully commanding.",
-"Someone who knows exactly how to make me blush."
-]},
+"Not really my thing",
+"Curious, but gentle",
+"I like taking turns being in charge",
+"Interested, as long as we agree on boundaries first"
+]
+},
 
 {
-q:"What would make a blindfolded surprise memorable?",
+q:"Which confident move would make you melt?",
 a:[
-"The mystery.",
-"The anticipation.",
-"The trust between us.",
-"Not knowing what happens next."
-]},
+"Pulling you into a hug",
+"Holding your gaze without speaking",
+"Asking what you want, then listening",
+"A slow, deliberate kiss after making you smile"
+]
+},
 
 {
-q:"What do you find most irresistible about my appearance?",
+q:"What is your favourite kind of affection?",
 a:[
-"My face and smile.",
-"My physique.",
-"My voice and expressions.",
-"The entire package, obviously."
-]},
+"Holding hands",
+"Long hugs",
+"Kisses that linger",
+"Being pulled close and feeling completely wanted"
+]
+},
 
 {
-q:"Would you rather be the one giving instructions or receiving them?",
+q:"What would you want me to whisper in your ear?",
 a:[
-"I like giving instructions.",
-"I enjoy being guided.",
-"I'd like to alternate.",
-"I'd rather turn it into a competition."
-]},
+"You look beautiful",
+"I've missed you",
+"Come a little closer",
+"Tell me what you want; I'm listening"
+]
+},
 
 {
-q:"Which setting has the strongest appeal?",
+q:"Which outfit of mine do you like best?",
 a:[
-"A candlelit bedroom.",
-"A luxury suite with soft music.",
-"A private getaway.",
-"A completely spontaneous adventure."
-]},
+"A crisp white shirt",
+"A fitted black outfit",
+"A relaxed, casual look",
+"Whatever I'm wearing when I'm taking you out"
+]
+},
 
 {
-q:"How would you react if I whispered a particularly daring fantasy?",
+q:"What kind of surprise would you prefer?",
 a:[
-"Blush and smile.",
-"Whisper something even bolder.",
-"Challenge me to make it happen.",
-"Keep it a secret until we meet."
-]},
+"Flowers and a handwritten note",
+"A spontaneous date",
+"A private evening planned just for us",
+"A secret invitation with a dress code and a little mystery"
+]
+},
 
 {
-q:"Which roleplay would you be curious to explore?",
+q:"How adventurous are you feeling with me?",
 a:[
-"The confident stranger.",
-"The mysterious admirer.",
-"The one who sets all the rules.",
-"The one who unexpectedly changes them."
-]},
+"Let's keep it sweet",
+"A little experimentation sounds fun",
+"I'm open to exploring together",
+"Let's talk fantasies, boundaries and safe ways to try them"
+]
+},
 
 {
-q:"What would you think about playful restraints?",
+q:"What would you want more of in our intimacy?",
 a:[
-"Intriguing, with silk ribbons.",
-"Something I'd like to explore carefully.",
-"I'd rather be in control.",
-"I'd like to experiment with both roles."
-]},
+"More slow kisses",
+"More playful flirting",
+"More confidence and communication",
+"More time to explore what we both enjoy"
+]
+},
 
 {
-q:"What makes you feel most desired?",
+q:"Which compliment from me would stay with you?",
 a:[
-"Being looked at a certain way.",
-"Being complimented.",
-"Being held close.",
-"Knowing someone can't stop thinking about me."
-]},
+"You're beautiful",
+"You're brilliant",
+"You make me feel at home",
+"You make ordinary moments feel extraordinary"
+]
+},
 
 {
-q:"What's your favourite kind of kiss?",
+q:"How should I handle it when you want to take the lead?",
 a:[
-"Slow and affectionate.",
-"Unexpected and passionate.",
-"Long enough to forget the time.",
-"One that makes me ask for another."
-]},
+"Let you set the pace",
+"Follow your cues",
+"Make it a playful challenge",
+"Ask what you want and make sure we're both comfortable"
+]
+},
 
 {
-q:"Which kind of playful power dynamic appeals to you?",
+q:"Which romantic setting wins?",
 a:[
-"Being gently instructed.",
-"Taking the lead.",
-"Switching between roles.",
-"Making up our own rules."
-]},
+"Rain against the window",
+"A quiet beach at night",
+"A candlelit room",
+"A private balcony with music and nowhere else to be"
+]
+},
 
 {
-q:"What's the most exciting part of exploring a fantasy together?",
+q:"What is your favourite kind of tension?",
 a:[
-"The anticipation.",
-"The trust.",
-"The unexpected surprises.",
-"Discovering something new about each other."
-]},
+"A playful argument",
+"A long look across the room",
+"A hug that lasts a little too long",
+"A kiss that starts softly and becomes impossible to forget"
+]
+},
 
 {
-q:"How would you want me to handle a daring confession?",
+q:"If we tried a blindfold, what would matter most?",
 a:[
-"Listen without judgement.",
-"Tease you affectionately.",
-"Share one of my own.",
-"Turn it into a conversation we won't forget."
-]},
+"Knowing exactly what to expect",
+"Being able to stop at any time",
+"Trust and checking in",
+"Agreeing on boundaries and a safe word beforehand"
+]
+},
 
 {
-q:"Which would you choose for a romantic surprise?",
+q:"Which kind of confident energy do you like?",
 a:[
-"A handwritten letter.",
-"A blindfolded gift.",
-"A carefully planned private evening.",
-"Something completely spontaneous."
-]},
+"Gentle and reassuring",
+"Playful and teasing",
+"Decisive but attentive",
+"A little commanding, always respectful of my yes and no"
+]
+},
 
 {
-q:"What would you want more of in our intimate life?",
+q:"What would make a private evening unforgettable?",
 a:[
-"More affection.",
-"More adventure.",
-"More playful experimentation.",
-"More time with absolutely no distractions."
-]},
+"A thoughtful playlist",
+"A surprise outfit",
+"Unhurried affection",
+"Feeling completely safe, wanted and understood"
+]
+},
 
 {
-q:"What's your preferred way to explore something new?",
+q:"What is your biggest green flag in intimacy?",
 a:[
-"Slowly and thoughtfully.",
-"With lots of communication.",
-"With a little playful confidence.",
-"Taking turns deciding what happens."
-]},
+"Kindness",
+"Confidence",
+"Good communication",
+"Someone who respects boundaries without killing the mood"
+]
+},
 
 {
-q:"What would make you feel most comfortable exploring BDSM?",
+q:"What should our secret code word mean?",
 a:[
-"Clear boundaries.",
-"Trust and communication.",
-"An agreed safe word.",
-"All the preparation, followed by a little adventure."
-]},
+"Pause and check in",
+"Slow down",
+"Stop immediately",
+"Let's decide together before we play"
+]
+},
 
 {
-q:"What's one thing you'd like me to know about your private imagination?",
+q:"What would you like me to learn about your fantasies?",
 a:[
-"I'm more adventurous than I appear.",
-"I have a mischievous side.",
-"I enjoy being surprised.",
-"I have a few secrets saved for in person."
-]},
+"The romantic ones",
+"The adventurous ones",
+"The things you're shy to say",
+"All of them, at your pace and without judgement"
+]
+},
 
 {
-q:"If I gave you complete control of our next date, what would you plan?",
+q:"What do you want more of in 2027?",
 a:[
-"A romantic evening.",
-"A playful adventure.",
-"A luxurious private getaway.",
-"Something you wouldn't tell me until we arrived."
-]},
+"More dates",
+"More affection",
+"More adventures",
+"More of every version of us"
+]
+},
 
 {
-q:"When you think about us alone together, what's the first feeling?",
+q:"And finally, how much trouble are we getting into this year?",
 a:[
-"Comfort.",
-"Excitement.",
-"Anticipation.",
-"An irresistible combination of all three."
-]}
+"A little",
+"A reasonable amount",
+"A memorable amount",
+"Enough to give us stories we'll be smiling about for years"
+]
+}
 
 ];
 
+
+// GAME LOGIC
+
 let current = 0;
-let selected = null;
-let answersChosen = [];
+
+let chosen = Array(questions.length).fill(null);
+
+const $ = id => document.getElementById(id);
 
 function show(id) {
-  document.querySelectorAll('.screen').forEach(s =>
-    s.classList.add('hidden')
-  );
-  document.getElementById(id).classList.remove('hidden');
-  window.scrollTo({top:0,behavior:'smooth'});
+
+document.querySelectorAll('.screen')
+.forEach(s => s.classList.remove('active'));
+
+$(id).classList.add('active');
+
+window.scrollTo(0,0);
+
 }
 
-function startGame() {
-  show('quiz');
-  renderQuestion();
-}
+
+// OPENING BUTTONS
+
+$('maybeBtn').addEventListener('click', () => {
+
+$('tease').textContent =
+"I knew you'd be curious. Try the other one, Cookie. 💗";
+
+$('maybeBtn').textContent = "Still maybe";
+
+$('maybeBtn').style.transform = "translateY(-4px)";
+
+});
+
+$('tryBtn').addEventListener('click', () => {
+show('intro');
+});
+
+
+// DISPLAY QUESTION
 
 function renderQuestion() {
 
-  selected = null;
+const item = questions[current];
 
-  const item = questions[current];
+$('counter').textContent =
+`QUESTION ${String(current+1).padStart(2,'0')} / ${questions.length}`;
 
-  document.getElementById('round').textContent =
-    `ROUND ${String(current+1).padStart(2,'0')} / 30`;
+$('questionText').textContent = item.q;
 
-  document.getElementById('number').textContent =
-    `QUESTION ${String(current+1).padStart(2,'0')}`;
+$('answers').innerHTML = '';
 
-  document.getElementById('percent').textContent =
-    `${Math.round((current+1)/30*100)}%`;
+$('feedback').textContent = '';
 
-  document.getElementById('bar').style.width =
-    `${(current+1)/30*100}%`;
+item.a.forEach((answer,i) => {
 
-  document.getElementById('question').textContent = item.q;
+const b = document.createElement('button');
 
-  const container = document.getElementById('answers');
-  container.innerHTML = '';
+b.className =
+'answer' +
+(chosen[current] === i ? ' selected' : '');
 
-  item.a.forEach((answer,index) => {
+b.textContent =
+String.fromCharCode(65+i) + ')  ' + answer;
 
-    const btn = document.createElement('button');
-    btn.className = 'answer';
+b.addEventListener('click', () => {
 
-    const letter = ['A','B','C','D'][index];
+chosen[current] = i;
 
-    const span = document.createElement('span');
-    span.textContent = letter + ')';
+renderQuestion();
 
-    btn.appendChild(span);
-    btn.appendChild(document.createTextNode(answer));
+$('feedback').textContent =
+'Noted, Cookie. I see you. 🌚';
 
-    btn.onclick = () => {
+});
 
-      selected = index;
+$('answers').appendChild(b);
 
-      container.querySelectorAll('.answer').forEach(b =>
-        b.classList.remove('selected')
-      );
+});
 
-      btn.classList.add('selected');
+$('prevBtn').disabled = current === 0;
 
-      document.getElementById('next').disabled = false;
+$('nextBtn').disabled = chosen[current] === null;
 
-    };
-
-    container.appendChild(btn);
-
-  });
-
-  document.getElementById('next').textContent =
-    current === 29 ? 'REVEAL THE FINAL SECRET →' :
-    'CONFIRM MY ANSWER →';
-
-  document.getElementById('next').disabled = true;
+$('nextBtn').textContent =
+current === questions.length-1
+? 'Finish →'
+: 'Next →';
 
 }
 
-function nextQuestion() {
 
-  if(selected === null) return;
+// NAVIGATION
 
-  answersChosen.push({
-    question: current+1,
-    answer: ['A','B','C','D'][selected]
-  });
+$('prevBtn').addEventListener('click', () => {
 
-  current++;
+if(current > 0) {
 
-  if(current >= questions.length) {
-    show('envelopeScreen');
-  } else {
-    renderQuestion();
-  }
+current--;
+
+renderQuestion();
 
 }
+
+});
+
+$('nextBtn').addEventListener('click', () => {
+
+if(chosen[current] === null) return;
+
+if(current < questions.length-1) {
+
+current++;
+
+renderQuestion();
+
+} else {
+
+show('envelopeScreen');
+
+}
+
+});
+
+
+// ENVELOPE
+
+$('envelope').addEventListener('click', openGift);
+
+$('envelope').addEventListener('keydown', e => {
+
+if(e.key === 'Enter' || e.key === ' ') {
+
+e.preventDefault();
+
+openGift();
+
+}
+
+});
 
 function openGift() {
 
-  show('giftScreen');
+$('gift').classList.add('show');
 
-  // Optional: add a soft reveal sound here.
+$('envelope').style.display = 'none';
 
 }
+
+
+// INITIALIZE
+
+renderQuestion();
 
 </script>
 
